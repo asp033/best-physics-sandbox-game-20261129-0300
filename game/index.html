@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girder Grove · 桁架工坊 — 物理沙盒</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <span id="hud-level">第一关 · 跨河桥</span>
+    <span id="hud-parts">零件 0/12</span>
+    <span id="hud-score">分数 0</span>
+    <span id="hud-status">搭建模式</span>
+    <span id="hud-levels">
+      <button class="level-btn" data-level="0">1 跨河桥</button>
+      <button class="level-btn" data-level="1">2 气球吊货</button>
+      <button class="level-btn" data-level="2">3 高塔承重</button>
+    </span>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <div id="title-overlay" class="overlay">
+      <h1>Girder Grove</h1>
+      <h2>桁架工坊 · 物理沙盒</h2>
+      <p>用梁、木板、轮子、气球和绳索搭建结构，再放小车去测试：<br>
+      桥塌了就重搭，货箱飞起来就赢了。三关挑战，等你来建。</p>
+      <p class="keys">鼠标拖动放梁 · 数字键 1–6 换工具 · 空格测试 · R 重开</p>
+      <button id="btn-start">开始搭建</button>
+    </div>
+
+    <div id="result-overlay" class="overlay hidden">
+      <h1 id="result-title">过关！</h1>
+      <p id="result-text"></p>
+      <p id="result-score"></p>
+      <div class="row">
+        <button id="btn-retry">再试一次</button>
+        <button id="btn-next">下一关 →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="toolbar">
+    <div class="group" id="tools">
+      <button data-tool="beam" title="梁 (1)">🪵 梁</button>
+      <button data-tool="plank" title="木板 (2)">▬ 木板</button>
+      <button data-tool="wheel" title="轮子 (3)">⭕ 轮子</button>
+      <button data-tool="balloon" title="气球 (4)">🎈 气球</button>
+      <button data-tool="rope" title="绳索 (5)">〰 绳索</button>
+      <button data-tool="erase" title="拆除 (6)">⌫ 拆除</button>
+    </div>
+    <div class="group">
+      <button id="btn-test">▶ 测试 (空格)</button>
+      <button id="btn-clear">清除</button>
+      <button id="btn-restart">重开 (R)</button>
+      <button id="btn-sound">🔊 音效开</button>
+    </div>
+  </footer>
+  <p id="help">玩法：选工具，在画布上拖动搭建；梁要连在黄色锚点或已有节点上。测试时小车会自己开过去，结构垮了就停下来重搭。</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
